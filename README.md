@@ -2,7 +2,7 @@
 
 Draw on a PNG or JPEG before you send it to an agent.
 
-This is a third-party plugin for [Acorn](https://github.com/jamesmacfie/acorn). It is not bundled
+This is a third-party plugin for [Acorn](https://github.com/getacorn/acorn). It is not bundled
 with the app. You install it from a folder, and Acorn asks you to approve it first.
 
 ## What it does
