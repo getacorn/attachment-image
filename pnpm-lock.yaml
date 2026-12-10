@@ -5,15 +5,15 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  acorn-plugin-types: file:../acorn/packages/plugin-types
+  acorn-plugin-types: file:packs/acorn-plugin-types-1.0.0.tgz
 
 importers:
 
   .:
     dependencies:
       acorn-plugin-sdk:
-        specifier: file:../acorn/packages/plugin-sdk
-        version: file:../acorn/packages/plugin-sdk(@types/node@26.6.6)(solid-js@1.9.19)
+        specifier: file:packs/acorn-plugin-sdk-1.3.0.tgz
+        version: file:packs/acorn-plugin-sdk-1.3.0.tgz(@types/node@26.6.6)(solid-js@1.9.19)
       solid-js:
         specifier: ^1.9.13
         version: 1.9.19
@@ -22,8 +22,8 @@ importers:
         specifier: ^26.0.0
         version: 26.6.6
       acorn-plugin-types:
-        specifier: file:../acorn/packages/plugin-types
-        version: file:../acorn/packages/plugin-types(@types/node@26.6.6)
+        specifier: file:packs/acorn-plugin-types-1.0.0.tgz
+        version: file:packs/acorn-plugin-types-1.0.0.tgz(@types/node@26.6.6)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -318,16 +318,18 @@ packages:
   '@vitest/utils@4.1.12':
     resolution: {integrity: sha512-Q3awXrwOfEV+qc3WmO5ONyE0yO7Q1gQ9/oyHxGLZ/pl7N3NO/ZztqQwKLuwMkV+CA1JYSIeO3gkHnRDIo4AVaA==}
 
-  acorn-plugin-sdk@file:../acorn/packages/plugin-sdk:
-    resolution: {directory: ../acorn/packages/plugin-sdk, type: directory}
+  acorn-plugin-sdk@file:packs/acorn-plugin-sdk-1.3.0.tgz:
+    resolution: {integrity: sha512-DBVR9va1mlteZUU83QOADdAN7op31t0/ylrUtl4Ei6IqCxAn57m7P4u8Dl/3B5djxv4C4CQVoBGjzt7c7mqbTQ==, tarball: file:packs/acorn-plugin-sdk-1.3.0.tgz}
+    version: 1.3.0
     peerDependencies:
       solid-js: '>=1.9'
     peerDependenciesMeta:
       solid-js:
         optional: true
 
-  acorn-plugin-types@file:../acorn/packages/plugin-types:
-    resolution: {directory: ../acorn/packages/plugin-types, type: directory}
+  acorn-plugin-types@file:packs/acorn-plugin-types-1.0.0.tgz:
+    resolution: {integrity: sha512-I9t6B5GgS9hRxGSbGXysWxLgif/lLF8DHFXyKX0HKNGnQF7FjXUZqYdvPLB7mFqHQ3oAEt0AaAkpbxhDBVuCrQ==, tarball: file:packs/acorn-plugin-types-1.0.0.tgz}
+    version: 1.0.0
     peerDependencies:
       '@types/node': '*'
     peerDependenciesMeta:
@@ -1039,15 +1041,15 @@ snapshots:
       convert-source-map: 2.0.0
       tinyrainbow: 3.2.0
 
-  acorn-plugin-sdk@file:../acorn/packages/plugin-sdk(@types/node@26.6.6)(solid-js@1.9.19):
+  acorn-plugin-sdk@file:packs/acorn-plugin-sdk-1.3.0.tgz(@types/node@26.6.6)(solid-js@1.9.19):
     dependencies:
-      acorn-plugin-types: file:../acorn/packages/plugin-types(@types/node@26.6.6)
+      acorn-plugin-types: file:packs/acorn-plugin-types-1.0.0.tgz(@types/node@26.6.6)
     optionalDependencies:
       solid-js: 1.9.19
     transitivePeerDependencies:
       - '@types/node'
 
-  acorn-plugin-types@file:../acorn/packages/plugin-types(@types/node@26.6.6):
+  acorn-plugin-types@file:packs/acorn-plugin-types-1.0.0.tgz(@types/node@26.6.6):
     optionalDependencies:
       '@types/node': 26.6.6
 
