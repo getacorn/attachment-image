@@ -1,0 +1,4 @@
+# The SDK names acorn-plugin-types as a workspace package, which only resolves inside the acorn repo.
+# Point it at the same folder this package links directly, so one copy of the types is installed.
+overrides:
+  acorn-plugin-types: file:../acorn/packages/plugin-types

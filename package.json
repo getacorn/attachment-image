@@ -1,0 +1,38 @@
+{
+  "name": "acorn-attachment-image",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Draw on a PNG or JPEG attached to an agent turn, before the turn is sent.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "pnpm build:node && pnpm build:client && pnpm build:manifest",
+    "build:node": "vite build --config vite.node.config.mts",
+    "build:client": "vite build --config vite.client.config.mts",
+    "dev": "pnpm build:node --watch & pnpm build:client --watch & wait",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "pnpm lint && pnpm test && pnpm build && pnpm verify",
+    "verify": "node scripts/verify-bundle.mjs",
+    "build:manifest": "node -e \"require('node:fs').copyFileSync('src/acorn-plugin.json','dist/acorn-plugin.json')\""
+  },
+  "dependencies": {
+    "acorn-plugin-sdk": "file:../acorn/packages/plugin-sdk",
+    "solid-js": "^1.9.13"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "acorn-plugin-types": "file:../acorn/packages/plugin-types",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vite-plugin-solid": "^2.11.12",
+    "vitest": "^4.1.9"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

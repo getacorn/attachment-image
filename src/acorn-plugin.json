@@ -1,0 +1,48 @@
+{
+  "id": "agent-attachment-image",
+  "name": "Image markup",
+  "version": "0.1.1",
+  "baseline": "acorn-1",
+  "apiVersion": "5",
+  "node": "./node.js",
+  "client": "./client.js",
+  "requires": {
+    "plugins": [
+      {
+        "id": "agents"
+      }
+    ]
+  },
+  "permissions": {
+    "api": [],
+    "events": [],
+    "node": {
+      "core": [],
+      "capabilities": [
+        "agents.draftAttachments"
+      ]
+    }
+  },
+  "contributions": {
+    "frames": [
+      {
+        "target": "overlay",
+        "id": "agent-attachment-image.editor",
+        "label": "Image markup"
+      }
+    ],
+    "extensions": [
+      {
+        "id": "image-preview",
+        "point": "agents:attachment",
+        "label": "Image markup",
+        "remote": "attachmentPreview",
+        "matches": [
+          "image/png",
+          "image/jpeg"
+        ],
+        "overlay": "agent-attachment-image.editor"
+      }
+    ]
+  }
+}

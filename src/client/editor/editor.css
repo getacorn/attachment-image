@@ -1,0 +1,149 @@
+/* The overlay body. Host chrome owns the dialog, its title, its close control and the focus trap; this
+   is everything inside that.
+
+   Every colour, measurement and font is a host token, so a theme or style pack change repaints this
+   without a line here changing. The names are the ones the bridge projects onto `:root`
+   (client-core/kit/tokens/tokenAxes.ts § FRAME_TOKENS) — a name outside that set silently falls back
+   to whatever the declaration's fallback says, which is how this shipped in a serif face the first
+   time. The six ink swatches are the exception: they are fixed image values and have to look the same
+   in every pack, because they are what gets exported. */
+
+* { box-sizing: border-box; }
+
+/* A frame's document is its own, so it starts from the UA defaults. `--font-ui` is what makes the
+   editor read as part of the app rather than as a web page in a box. */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh);
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-row);
+  height: 100%;
+  min-height: 0;
+  padding: var(--pad-body);
+}
+
+/* Groups are spaced by the row's gap, not a margin on each one, so a narrow overlay that wraps a group
+   starts it flush with the left edge instead of indented. History sits at the far end, where it stays
+   out of the way of the tools somebody is reaching for mid-edit. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.group { display: flex; align-items: center; gap: var(--space-1); }
+.history { margin-inline-start: auto; }
+.spacer { flex: 1 1 auto; }
+
+button {
+  font: inherit;
+  font-weight: var(--fw-medium);
+  color: inherit;
+  min-height: var(--control-h-sm);
+  padding: var(--pad-control);
+  border: var(--control-bw) solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-subtle);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) { background: var(--bg-hover); }
+button:disabled { opacity: 0.45; cursor: default; }
+button[aria-pressed='true'] { border-color: var(--accent); background: var(--bg-selected); }
+
+:focus-visible {
+  outline: var(--focus-ring-w) var(--focus-ring-style) var(--focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Square, as tall as the text buttons beside it, with the glyph centred. */
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-h-sm);
+  padding: 0;
+}
+
+.icon svg { width: var(--icon-size); height: var(--icon-size); }
+
+/* The ring is drawn outside the swatch, so the swatches sit further apart than other buttons or the
+   chosen one's ring runs into its neighbours. */
+.colors { gap: var(--space-4); }
+
+/* The swatch is the ink, so its background is the literal exported colour and never a token. The
+   pressed ring is a shadow rather than a border so the swatch does not change size when it is chosen:
+   a colour row that reflows on click is hard to aim at. `min-height` undoes the button rule's, which
+   would otherwise stretch a circle into an oval. */
+.swatch {
+  flex: none;
+  width: var(--icon-box);
+  height: var(--icon-box);
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--radius-circle);
+  border: var(--bw) solid var(--border-strong);
+}
+
+.swatch[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--surface-sunken);
+  border: var(--surface-bw) solid var(--border);
+  border-radius: var(--radius-surface);
+}
+
+/* Zoom to fit, and never past 1:1: blowing a small image up to fill the pane would put every stroke on
+   a pixel whose edges the reader cannot see. */
+canvas {
+  max-width: 100%;
+  max-height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  background: #fff;
+}
+
+canvas.text-tool { cursor: text; }
+
+/* Parked over the canvas at the point that was clicked, in the page's coordinates. Sized in image
+   pixels scaled to the display, so what is typed is roughly the size it will be drawn. */
+.text-entry {
+  position: absolute;
+  z-index: var(--z-float);
+  margin: 0;
+  padding: 0 var(--space-1);
+  min-width: 8ch;
+  resize: none;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  line-height: 1.25;
+  border: var(--bw) dashed var(--border-strong);
+  background: var(--input-bg);
+  color: inherit;
+}
+
+.footer { display: flex; align-items: center; gap: var(--gap-inline); }
+.meta { color: var(--text-muted); }
+.status[data-tone='error'] { color: var(--danger); }
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
