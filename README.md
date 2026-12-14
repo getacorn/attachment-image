@@ -111,15 +111,10 @@ covers them.
 
 ### Depending on the SDK
 
-`acorn-plugin-sdk` and `acorn-plugin-types` are not on npm. `package.json` resolves both from
-`../acorn/packages/`, so this repo expects Acorn checked out beside it. Build those two packages
-once in the Acorn repo before installing here:
-
-```sh
-cd ../acorn && pnpm --filter acorn-plugin-types build && pnpm --filter acorn-plugin-sdk build
-```
-
-Once they are published, replace the two `file:` specifiers with versions.
+`acorn-plugin-sdk` and `acorn-plugin-types` aren't on npm, so `packs/` holds packed copies of
+both, at SDK 1.3.0. To move to a newer SDK, pack both from an Acorn checkout with
+`pnpm --filter acorn-plugin-sdk pack` and `pnpm --filter acorn-plugin-types pack`, replace the files in
+`packs/`, and update the file names in `package.json` and `pnpm-workspace.yaml`. Then run `pnpm install`.
 
 ### Styling the editor
 
@@ -159,10 +154,8 @@ Automated tests do not cover these, and they are where the bugs are:
 
 ## Design
 
-The brief is `docs/future/agent-attachment-image.md` in the Acorn repo. Read it before changing the
-route contract, the wire shapes, or who owns the draft.
-
-Two ownership rules hold the whole thing up:
+Two ownership rules hold the whole thing up. Keep them in mind before changing the route contract,
+the wire shapes, or who owns the draft:
 
 - This plugin never touches the draft. The draft is client state in the composer, and only the
   composer can prove your attachment still occupies that slot when the result comes back.
