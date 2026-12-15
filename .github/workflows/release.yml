@@ -1,0 +1,32 @@
+# Attaches the plugin to a GitHub release as acorn-plugin.tgz on every v* tag. Acorn looks for
+# that asset name when someone installs from owner/repo or owner/repo@tag.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 11
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # The build copies the manifest into dist, so dist is the whole package.
+      - name: Pack
+        run: cd dist && tar -czf ../acorn-plugin.tgz *
+      - name: Publish
+        run: gh release create "$GITHUB_REF_NAME" acorn-plugin.tgz --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
